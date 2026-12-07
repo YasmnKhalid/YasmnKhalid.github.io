@@ -2,9 +2,15 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import NavbarFreelanceMenu from './NavbarFreelanceMenu';
 
 export default function Navbar() {
+  const pathname = usePathname();
+  if (pathname?.startsWith('/keystatic')) {
+    return null;
+  }
+
   return (
     <header className="sticky top-0 w-full z-50 border-b border-white/5 bg-slate-950/80 backdrop-blur-md">
       {/* Background Gradient matching the homepage style */}

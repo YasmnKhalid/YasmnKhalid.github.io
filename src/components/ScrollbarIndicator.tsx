@@ -20,6 +20,7 @@ export default function ScrollbarIndicator() {
       home: 'Home',
       hero: 'Introduction',
       projects: 'Featured Projects',
+      education: 'Education',
       work: 'Projects',
       portfolio: 'Portfolio',
       about: 'About Me',
