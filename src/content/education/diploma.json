@@ -14,8 +14,15 @@
     "Gained early hands-on experience building structured software applications and modular algorithms.",
     "Graduated with distinction, paving the way for advanced software engineering specialization."
   ],
-  "skills": ["Java", "C++", "SQL", "Data Structures", "OOP", "Software Fundamentals"],
+  "skills": [
+    "Java",
+    "C++",
+    "SQL",
+    "Data Structures",
+    "OOP",
+    "Software Fundamentals"
+  ],
   "metricLabel": "Graduation Merit",
-  "metricValue": "First Class",
-  "order": 1
+  "metricValue": "Second Class Upper",
+  "order": 2
 }

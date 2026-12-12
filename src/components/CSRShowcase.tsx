@@ -73,7 +73,7 @@ const csrInitiatives: CSRInitiative[] = [
     title: 'Sustainable Agriculture Telemetry & Resource Efficiency',
     category: 'sustainability',
     categoryLabel: 'Sustainable Tech',
-    organization: 'Johor Plantation Ecosystem (Internship CSR Focus)',
+    organization: 'Southern Malaysia Plantation Ecosystem (Internship CSR Focus)',
     role: 'Data Engineering Contributor',
     period: '2025',
     summary:

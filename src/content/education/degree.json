@@ -14,8 +14,16 @@
     "Mastered software testing frameworks, version control workflows (Git/GitLab), and clean code paradigms.",
     "Led university software teams, sharpening technical leadership and collaborative problem-solving."
   ],
-  "skills": ["Angular", "TypeScript", "C#", ".NET Core", "SQL Server", "REST APIs", "Git"],
+  "skills": [
+    "Angular",
+    "TypeScript",
+    "C#",
+    ".NET Core",
+    "SQL Server",
+    "REST APIs",
+    "Git"
+  ],
   "metricLabel": "Degree Honor",
-  "metricValue": "First Class",
+  "metricValue": "Second Class Upper",
   "order": 2
 }

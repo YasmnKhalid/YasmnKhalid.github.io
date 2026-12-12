@@ -2,7 +2,7 @@ import ScrollSideNav from '../components/ScrollSideNav';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { HeroAvailabilityBadge, HeroHireButton, HeroOpenTo } from '../components/HeroFreelanceElements';
-import { getEducation, getFeaturedCaseStudies, getResumeSettings } from '@/lib/content';
+import { getEducation, getFeaturedCaseStudies, getMilestones, getResumeSettings } from '@/lib/content';
 
 export default function Home() {
   const skills = [
@@ -17,6 +17,7 @@ export default function Home() {
   const projects = getFeaturedCaseStudies();
   const educationList = getEducation();
   const resume = getResumeSettings();
+  const milestones = getMilestones();
 
   return (
     <main>
@@ -100,6 +101,37 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="career" className="mx-auto max-w-7xl px-6 py-20 md:px-10 lg:px-12">
+        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-300">Career Progression</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl text-white">
+              From intern to enterprise engineer
+            </h2>
+          </div>
+          <Link
+            href="/enterprise/full-time-work"
+            className="shrink-0 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-5 py-2.5 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500 hover:text-slate-950"
+          >
+            View full timeline &rarr;
+          </Link>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {milestones.map((item) => (
+            <div
+              key={item.id}
+              className="rounded-[28px] border border-white/10 bg-white/5 p-6 transition hover:-translate-y-1 hover:border-emerald-300/30 hover:bg-white/[0.07]"
+            >
+              <span className="text-xs font-mono font-medium text-emerald-400">{item.year}</span>
+              <h3 className="mt-3 text-xl font-semibold text-white">{item.role}</h3>
+              <p className="mt-1 text-sm text-slate-400">{item.company}</p>
+              <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-slate-300">{item.summary}</p>
+            </div>
+          ))}
         </div>
       </section>
 

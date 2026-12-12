@@ -17,7 +17,7 @@ export default function ScrollSideNav() {
         setIsScrolling(false);
       }, 1200);
 
-      const sections = ['home', 'projects', 'education', 'about'];
+      const sections = ['home', 'career', 'projects', 'education', 'about'];
       const scrollPosition = window.scrollY + window.innerHeight / 3;
 
       for (const section of sections) {
@@ -45,6 +45,7 @@ export default function ScrollSideNav() {
 
   const items = [
     { id: 'home', label: 'Home' },
+    { id: 'career', label: 'Career' },
     { id: 'projects', label: 'Projects' },
     { id: 'education', label: 'Education' },
     { id: 'about', label: 'About' },
