@@ -6,8 +6,10 @@ import { getEducation, getFeaturedCaseStudies, getMilestones, getResumeSettings 
 
 export default function Home() {
   const skills = [
-    'Angular',
+    'Blazor',
     'ASP.NET',
+    'Angular',
+    'React',
     'TypeScript',
     'C#',
     'REST APIs',
@@ -32,11 +34,12 @@ export default function Home() {
                 <HeroAvailabilityBadge />
               </Suspense>
               <h1 className="max-w-4xl text-4xl font-bold leading-tight tracking-tight text-white md:text-6xl">
-                I build modern web applications that are clean, scalable, and ready for real business needs.
+                I build ASP.NET and Blazor web apps that businesses can rely on.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300 md:text-xl">
-                I’m Yasmin Khalid, a Full Stack Developer specializing in Angular and ASP.NET. I create responsive websites,
-                business web apps, and user-focused digital products for companies, startups, and growing brands.
+                I’m Yasmin Khalid, a Full Stack Developer building Blazor and Angular frontends on ASP.NET backends, with REST APIs,
+                TypeScript, and SQL Server. I create responsive websites, internal business systems, and user-focused
+                digital products for companies and growing teams.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
@@ -84,11 +87,11 @@ export default function Home() {
                   <div className="space-y-4">
                     <div className="rounded-2xl border border-white/10 bg-slate-800/80 p-4">
                       <p className="text-sm text-slate-400">Focus</p>
-                      <p className="mt-1 font-medium text-white">Web apps, internal systems, responsive business websites</p>
+                      <p className="mt-1 font-medium text-white">Business web apps and internal enterprise systems</p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-slate-800/80 p-4">
                       <p className="text-sm text-slate-400">Strength</p>
-                      <p className="mt-1 font-medium text-white">Clean frontend experiences with practical backend architecture</p>
+                      <p className="mt-1 font-medium text-white">Test-driven delivery: over 80% automated test coverage with xUnit and Playwright</p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-slate-800/80 p-4">
                       <p className="text-sm text-slate-400">Open to</p>
@@ -129,7 +132,7 @@ export default function Home() {
               <span className="text-xs font-mono font-medium text-emerald-400">{item.year}</span>
               <h3 className="mt-3 text-xl font-semibold text-white">{item.role}</h3>
               <p className="mt-1 text-sm text-slate-400">{item.company}</p>
-              <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-slate-300">{item.summary}</p>
+              <p className="mt-4 text-sm leading-relaxed text-slate-300">{item.summary}</p>
             </div>
           ))}
         </div>
@@ -282,17 +285,17 @@ export default function Home() {
           <div className="grid gap-10 lg:grid-cols-2">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-300">About Me</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">A developer who cares about both code quality and real-world value</h2>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Full stack developer who ships reliable enterprise software</h2>
             </div>
             <div className="space-y-5 leading-8 text-slate-300">
               <p>
-                I’m building my career as a full stack developer with a strong focus on Angular and ASP.NET. I enjoy turning ideas into clean, functional products that solve real problems.
+                I’m a full stack developer with about two years of professional experience building enterprise systems in ASP.NET and Blazor. Before that, I built Angular applications in my first role and on side projects, and I work in React and TypeScript too. I care about tested, maintainable code and about how it works for the people who use it.
               </p>
               <p>
-                My background also reflects communication, leadership, and teaching experience, which helps me collaborate well with teams and understand client needs clearly.
+                Before engineering, I worked as a lecturer assistant and was active across university committees, which built my communication and leadership skills. I’ve even explained programming to five-year-olds through Minecraft. That experience helps me explain technical trade-offs to non-technical stakeholders and understand what clients actually need.
               </p>
               <p>
-                I’m especially interested in opportunities where I can contribute, keep growing fast, and build software that people genuinely enjoy using.
+                I’m looking for a mid-level full stack role on an enterprise or product team, where I can own features end to end and grow with a strong team.
               </p>
             </div>
           </div>

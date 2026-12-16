@@ -4,74 +4,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Milestone } from '@/lib/content';
 
-const milestones: Milestone[] = [
-  {
-    id: 'millennium',
-    year: 'Mar 2025 — Jul 2025',
-    timelineLabel: '2025 Intern',
-    verticalLabel: 'Mobile & BI',
-    role: 'Mobile Developer Intern',
-    company: 'Millennium Radius Sdn Bhd',
-    organization: 'Client: Southern Malaysia Plantation Company',
-    location: 'Kuala Lumpur, Malaysia',
-    type: 'Corporate Internship',
-    badge: 'Executive BI Platform',
-    summary:
-      'Engineered a high-performance Business Intelligence tablet dashboard for board-level executives, incorporating live analytics and automated ETL pipelines.',
-    highlights: [
-      'Built responsive, high-performance UI components using React Native, Expo, and D3.js for interactive analytics.',
-      'Collaborated with data engineers on ETL pipelines (AWS Glue, Python) for automated data ingestion and quality validation.',
-      'Performed anomaly detection and data profiling using Pandas, NumPy, and machine learning (Isolation Forest).',
-      'Automated data quality reporting via SMTP, saving ~6 hours weekly and streamlining executive access.',
-    ],
-    skills: ['React Native', 'Expo', 'D3.js', 'Python', 'AWS Glue', 'Pandas', 'NumPy', 'REST APIs'],
-    metrics: { label: 'Time Saved', value: '~6 hrs/week' },
-  },
-  {
-    id: 'inscale',
-    year: 'Sep 2025 — Apr 2026',
-    timelineLabel: '2025–2026 Enterprise',
-    verticalLabel: 'Scandi Banking',
-    role: 'Full Stack Engineer',
-    company: 'Inscale Asia Sdn Bhd',
-    organization: 'Scandinavian Banking Client',
-    location: 'Kuala Lumpur & Stockholm, Sweden',
-    type: 'Full-Time Enterprise',
-    badge: 'Pension & Insurance Systems',
-    summary:
-      'Spearheaded enterprise banking solutions for Scandinavian customers, specializing in microfrontend architectures, resilient distributed systems, and GitOps deployments.',
-    highlights: [
-      'Architected a reusable analytics solution for a microfrontend platform across 5+ apps, reducing integration effort by ~40% with Dead Letter Queue-based processing.',
-      'Developed a custom Redis NuGet package with resilience and circuit breaker patterns to eliminate redundant Splunk logging and optimize infrastructure costs.',
-      'Assisted in integrating a modern insurance administration engine with digital customer portals to visualize pensions for Swedish consumers.',
-      'Engineered GitOps CI/CD pipelines with GitHub Actions, Kubernetes, and Kustomize via ArgoCD.',
-      'Drove >80% automated test coverage utilizing xUnit for .NET services and Playwright for E2E workflows.',
-    ],
-    skills: ['C#', 'ASP.NET Core', 'Angular', 'Microfrontends', 'Redis', 'Kubernetes', 'Docker', 'GitHub Actions', 'ArgoCD', 'xUnit'],
-    metrics: { label: 'Integration Effort', value: '-40% Saved' },
-  },
-  {
-    id: 'present',
-    year: 'Present & Beyond',
-    timelineLabel: 'Today & Beyond',
-    verticalLabel: 'Continuous Growth',
-    role: 'Full Stack Engineer & Consultant',
-    company: 'Open to Opportunities',
-    organization: 'Global & Enterprise Projects',
-    location: 'Open to Remote / Hybrid',
-    type: 'Current Focus',
-    badge: 'Ready for Impact',
-    summary:
-      'Combining enterprise-grade backend rigor in .NET with modern frontend mastery in Angular & React to build reliable, high-value digital products.',
-    highlights: [
-      'Actively exploring senior and impactful software engineering opportunities.',
-      'Deep focus on cloud-native architectures, performance optimization, and scalable web platforms.',
-      'Continuous contributor to modern developer tools, open-source utilities, and freelance client success.',
-    ],
-    skills: ['System Design', 'Enterprise Architecture', 'Cloud Native', 'API Security', 'Clean Code'],
-    metrics: { label: 'Availability', value: 'Immediate' },
-  },
-];
 
 export default function CareerTimeline({
   milestones: passedMilestones,
@@ -80,11 +12,16 @@ export default function CareerTimeline({
   milestones?: Milestone[];
   resumeUrl?: string;
 } = {}) {
-  const currentMilestones = passedMilestones && passedMilestones.length > 0 ? passedMilestones : milestones;
+  // Data comes from src/content/milestones/*.json (managed in Keystatic) via the page.
+  const currentMilestones = passedMilestones ?? [];
   const defaultIndex = Math.min(Math.max(0, currentMilestones.length - 2), currentMilestones.length - 1);
   const [activeIndex, setActiveIndex] = useState(defaultIndex);
 
   const activeMilestone = currentMilestones[activeIndex] || currentMilestones[0];
+
+  if (!activeMilestone) {
+    return null;
+  }
 
   return (
     <div className="w-full">

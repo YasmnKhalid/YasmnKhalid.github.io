@@ -75,7 +75,7 @@ export default function FullTimeWorkPage() {
           <div>
             <h4 className="text-xl font-bold text-white">Looking for an engineer who delivers?</h4>
             <p className="text-sm text-slate-400 mt-1">
-              Available for full-time senior engineering opportunities, contract consulting, and specialized projects.
+              Available for full-time mid-level engineering opportunities, contract consulting, and specialized projects.
             </p>
           </div>
           <div className="flex gap-4 shrink-0">
