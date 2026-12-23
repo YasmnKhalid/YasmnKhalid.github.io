@@ -38,9 +38,9 @@ export default function Page({ params }: { params: { slug: string } }) {
             {data.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-x-3 gap-y-4">
             {data.stack.map((tech) => (
-              <span key={tech} className="rounded-full border border-emerald-500/20 bg-emerald-500/5 px-4.5 py-1.5 text-sm font-semibold text-emerald-300 tracking-wide">
+              <span key={tech} className="whitespace-nowrap rounded-full border border-emerald-500/20 bg-emerald-500/5 px-5 py-2 text-sm font-semibold text-emerald-300 tracking-wide">
                 {tech}
               </span>
             ))}
@@ -48,7 +48,7 @@ export default function Page({ params }: { params: { slug: string } }) {
         </div>
 
         {/* Metadata Cards */}
-        <div className="grid gap-4 md:grid-cols-2 mb-12">
+        <div className={`grid gap-4 md:grid-cols-2 ${data.client ? 'lg:grid-cols-3' : ''} mb-12`}>
           <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 backdrop-blur">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Role</span>
             <p className="mt-1 text-lg font-medium text-white">{data.role}</p>
@@ -57,6 +57,12 @@ export default function Page({ params }: { params: { slug: string } }) {
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Timeline</span>
             <p className="mt-1 text-lg font-medium text-white">{data.timeline}</p>
           </div>
+          {data.client && (
+            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 backdrop-blur">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Client</span>
+              <p className="mt-1 text-lg font-medium text-white">{data.client}</p>
+            </div>
+          )}
         </div>
 
         {/* Content Breakdown */}
@@ -91,6 +97,22 @@ export default function Page({ params }: { params: { slug: string } }) {
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* Architecture Diagram */}
+          {data.architectureImage && (
+            <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-8 overflow-hidden">
+              <h2 className="text-2xl font-bold text-white mb-4">Architecture</h2>
+              <p className="text-sm text-slate-400 mb-4">
+                How the main components of this project fit together:
+              </p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={data.architectureImage}
+                alt={`Architecture diagram for ${data.title}`}
+                className="w-full h-auto rounded-xl border border-white/5"
+              />
             </div>
           )}
 

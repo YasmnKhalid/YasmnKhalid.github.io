@@ -52,6 +52,7 @@ export default config({
         }),
         role: fields.text({ label: 'Your Role (e.g. Lead Full Stack Developer)' }),
         timeline: fields.text({ label: 'Timeline (e.g. 3 Months (Q2 2025))' }),
+        client: fields.text({ label: 'Client Type (optional, e.g. Clinic, Bank)' }),
         featured: fields.checkbox({ label: 'Show on Homepage Featured Section', defaultValue: true }),
         order: fields.integer({ label: 'Display Order', defaultValue: 1 }),
         challenge: fields.text({ label: 'The Challenge', multiline: true }),
@@ -60,7 +61,10 @@ export default config({
           label: 'Key Achievements & Impact',
           itemLabel: (props) => props.value || 'Achievement',
         }),
-        codeSnippet: fields.text({ label: 'Key Implementation Code Snippet', multiline: true }),
+        codeSnippet: fields.text({ label: 'Key Implementation Code Snippet (optional)', multiline: true }),
+        architectureImage: fields.text({
+          label: 'Architecture Diagram Image URL (optional, e.g. /appointment-reminder-architecture.svg)',
+        }),
       },
     }),
     milestones: collection({

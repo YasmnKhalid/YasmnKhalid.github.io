@@ -1,0 +1,26 @@
+{
+  "title": "Appointment Reminder System",
+  "description": "A staff-facing portal for managing appointments and sending automated WhatsApp reminders to customers, with delivery status tracked for every reminder.",
+  "image": "/ComingSoon.png",
+  "stack": [
+    "ASP.NET Core",
+    "Entity Framework Core",
+    "PostgreSQL",
+    "React",
+    "TypeScript",
+    "Twilio WhatsApp API"
+  ],
+  "role": "Full Stack Developer",
+  "timeline": "6 Months",
+  "client": "Clinic",
+  "featured": true,
+  "order": 1,
+  "challenge": "Staff have to remember which customers are coming in and contact them by hand. Without reminders, appointments are missed and slots go empty, and staff have no single place to view and manage the schedule.",
+  "solution": "Built a two-tier system: a React SPA for staff and an ASP.NET Core API that owns the data, the business rules, and the messaging credentials. A background worker checks for due reminders every minute and sends them through Twilio WhatsApp, recording the result on each appointment. The UI shows the appointments in a searchable table and in month and day calendar views.",
+  "achievements": [
+    "Sends WhatsApp reminders automatically to 20–30 customers a week, with no manual step from staff.",
+    "Tracks the status of every reminder (pending, sent, failed) so staff can see what was delivered.",
+    "Isolates failures per message, so one bad number or network error does not block the rest of the batch."
+  ],
+  "architectureImage": "/appointment-reminder-architecture.svg"
+}

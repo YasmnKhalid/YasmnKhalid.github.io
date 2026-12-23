@@ -15,6 +15,8 @@ export interface CaseStudy {
   solution: string;
   achievements: string[];
   codeSnippet?: string;
+  architectureImage?: string;
+  client?: string;
 }
 
 export interface Milestone {
@@ -64,6 +66,8 @@ export function getCaseStudies(): CaseStudy[] {
       solution: content.solution || '',
       achievements: Array.isArray(content.achievements) ? content.achievements : [],
       codeSnippet: content.codeSnippet || '',
+      architectureImage: content.architectureImage || '',
+      client: content.client || '',
     };
   });
 
